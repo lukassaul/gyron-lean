@@ -48,8 +48,7 @@ noncomputable def bracket (m : ℝ) (s : V3) (α β : Phase) : ℝ :=
 variable (m : ℝ) (s : V3)
 
 theorem bracket_antisymm (α β : Phase) : bracket m s α β = -bracket m s β α := by
-  simp only [bracket, cross_apply, dotProduct, Fin.sum_univ_three]
-  ring
+  simp [bracket, cross_apply, dotProduct, Fin.sum_univ_three] <;> ring
 
 /-- Linear spin functions `a·s` close under the bracket: `{a·s, b·s} = (a × b)·s`. -/
 theorem spin_bracket (a b : V3) :
@@ -122,14 +121,11 @@ theorem energy_conserved (hm : m ≠ 0) (g : Phase) : pair g (flow m s g) = 0 :=
 
 /-- `|s|²` (differential `(0, 0, 2s)`) is a Casimir: its bracket with anything is zero. -/
 theorem spin_casimir (β : Phase) : bracket m s ⟨0, 0, (2 : ℝ) • s⟩ β = 0 := by
-  simp only [bracket, cross_apply, dotProduct, Fin.sum_univ_three, Pi.smul_apply,
-    Pi.zero_apply, smul_eq_mul]
-  ring
+  simp [bracket, cross_apply, dotProduct, Fin.sum_univ_three] <;> ring
 
 /-- Spin magnitude is conserved by any Hamiltonian: `s · ṡ = 0`. -/
 theorem spin_magnitude_conserved (g : Phase) : s ⬝ᵥ (flow m s g).s = 0 := by
-  simp only [flow, cross_apply, dotProduct, Fin.sum_univ_three]
-  ring
+  simp [flow, cross_apply, dotProduct, Fin.sum_univ_three] <;> ring
 
 /-- **Newton's third law.** Two gyrons; each has its own bracket block, and the
 interaction depends on `x₁ - x₂`, so `∇ₓ₂U = -∇ₓ₁U`. Then the forces are equal
