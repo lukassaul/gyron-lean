@@ -6,6 +6,7 @@ Formal statements that the field equations of physics follow from the cold chora
 |---|---|---|
 | `Gyron/Maxwell.lean` | `maxwell` | Transverse spin waves of the linearized `ℓ=1` hierarchy satisfy all four source-free Maxwell equations under the dictionary `B = S/I₂`, `E = -(ε:W)/I₂`; longitudinal spin waves have no restoring force; `ω² = c²k²`. |
 | `Gyron/Madelung.lean` | `madelung_jet`, `korteweg_is_bohm_iff` | Schrödinger ⇔ continuity + quantum Hamilton–Jacobi. A Korteweg energy gives the Bohm term iff `κ(ρ) = ħ²/4mρ`; constant `κ` never does. |
+| `Gyron/Sources.lean` | `ampere`, `spin_E_is_potential_E`, `franklin_fixed_by_spin` | With weight conservation, the weight-sector potentials satisfy the inhomogeneous Maxwell equations, and charge conservation follows. The spin-flux electric field is forced to be the transverse part of $-\nabla\Phi-\partial_t\mathbf A$. Once $\mathbf S/I_2=\nabla\times\mathbf A$, Franklin's sign is tied to spin handedness, so charge conjugation acts as a mirror on spin. |
 | `Gyron/LinearGR.lean` | `gordon_linearizes_to_GR`, `boost_invariant_iff` | A Fresnel-dragged index `1-2Φ` (Gordon metric) gives exactly linearized GR for any source 4-velocity (`k = 4`, `α₁ = 0`); the counterflow wave operator is Lorentz-invariant iff `c_g = c`. |
 
 ## Assumptions not formalized
