@@ -4,6 +4,7 @@ Formal statements that the field equations of physics follow from the cold chora
 
 | File | Main theorem | Content |
 |---|---|---|
+| `Gyron/Brackets.lean` | `generates_iff`, `newton`, `third_law` | The single-gyron brackets $\{x_i,v_j\}=\delta_{ij}/m$, $\{s_i,s_j\}=\epsilon_{ijk}s_k$ generate exactly $m\dot{\mathbf v}=-\nabla\varepsilon$ and $\dot{\mathbf s}=\mathbf h\times\mathbf s$. They also give energy conservation and the spin Casimir. A translation-invariant pair interaction gives Newton's third law. |
 | `Gyron/Maxwell.lean` | `maxwell` | Transverse spin waves of the linearized `ℓ=1` hierarchy satisfy all four source-free Maxwell equations under the dictionary `B = S/I₂`, `E = -(ε:W)/I₂`; longitudinal spin waves have no restoring force; `ω² = c²k²`. |
 | `Gyron/Madelung.lean` | `madelung_jet`, `korteweg_is_bohm_iff` | Schrödinger ⇔ continuity + quantum Hamilton–Jacobi. A Korteweg energy gives the Bohm term iff `κ(ρ) = ħ²/4mρ`; constant `κ` never does. |
 | `Gyron/Sources.lean` | `ampere`, `spin_E_is_potential_E`, `franklin_fixed_by_spin` | With weight conservation, the weight-sector potentials satisfy the inhomogeneous Maxwell equations, and charge conservation follows. The spin-flux electric field is forced to be the transverse part of $-\nabla\Phi-\partial_t\mathbf A$. Once $\mathbf S/I_2=\nabla\times\mathbf A$, Franklin's sign is tied to spin handedness, so charge conjugation acts as a mirror on spin. |
