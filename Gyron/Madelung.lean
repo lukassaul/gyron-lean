@@ -65,12 +65,16 @@ theorem lhs_im : ((hb : ℂ) * (I * ψt R Rt θt)).im = hb * Rt := by
 theorem rhs_re :
     (((-(hb ^ 2 / (2 * m)) : ℝ) : ℂ) * ψxx R Rx Rxx θx θxx + ((V * R : ℝ) : ℂ)).re =
       -(hb ^ 2 / (2 * m)) * (Rxx - R * θx ^ 2) + V * R := by
-  simp [ψxx]
+  rw [Complex.add_re, Complex.re_ofReal_mul, Complex.ofReal_re]
+  simp only [ψxx, Complex.add_re, Complex.ofReal_re, Complex.I_mul_re, Complex.ofReal_im,
+    neg_zero, add_zero]
 
 theorem rhs_im :
     (((-(hb ^ 2 / (2 * m)) : ℝ) : ℂ) * ψxx R Rx Rxx θx θxx + ((V * R : ℝ) : ℂ)).im =
       -(hb ^ 2 / (2 * m)) * (2 * Rx * θx + R * θxx) := by
-  simp [ψxx]
+  rw [Complex.add_im, Complex.im_ofReal_mul, Complex.ofReal_im, add_zero]
+  simp only [ψxx, Complex.add_im, Complex.ofReal_im, Complex.I_mul_im, Complex.ofReal_re,
+    zero_add]
 
 end parts
 

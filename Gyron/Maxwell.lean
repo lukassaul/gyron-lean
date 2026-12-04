@@ -150,8 +150,10 @@ theorem maxwell (w : SpinWave c) (I₂ : ℝ) (hc : c ≠ 0) (hI : I₂ ≠ 0)
         smul_neg, neg_neg, smul_smul]
       congr 1; ring
     rw [h1, key, B, smul_comm]
-  · simp only [B, E, hW, _root_.map_smul, smul_neg, neg_smul, neg_neg, smul_smul]
-    congr 1
-    field_simp
+  · have hA : -(w.ω / c ^ 2) • E I₂ w = I₂⁻¹ • (w.k ×₃ w.S) := by
+      rw [E, hW, smul_neg, neg_smul, neg_neg, smul_smul, smul_smul]
+      congr 1
+      first | (field_simp; done) | (field_simp; ring)
+    rw [hA, B, _root_.map_smul]
 
 end Gyron.Maxwell
