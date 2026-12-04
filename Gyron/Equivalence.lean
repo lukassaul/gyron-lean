@@ -91,6 +91,7 @@ theorem inertia_of_energy (c μ hb k : ℝ) (hc : c ≠ 0) (hpos : 0 < c ^ 2 * k
     field_simp
     ring
   · field_simp
+    ring
 
 /-- **Einstein's equivalence principle (non-gravitational energy).** A body of
 total energy `E` (rest, kinetic, binding — any split) has inertia `E/c²` and feels
@@ -128,7 +129,7 @@ theorem strong_equivalence_iff (E Ω η Λ c g acc : ℝ) (hE : E ≠ 0) (hc : c
   constructor
   · intro h
     have h2 : Λ * c ^ 2 * g * (η * Ω) = 0 := by
-      field_simp at h
+      rw [div_eq_iff hE] at h
       linear_combination h
     have hcg : Λ * c ^ 2 * g ≠ 0 := by
       have : Λ * c ^ 2 * g = (Λ * g) * c ^ 2 := by ring
