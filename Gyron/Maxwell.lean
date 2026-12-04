@@ -50,7 +50,7 @@ section lemmas
 variable (k S v : V3) (W : M3) (a : ℝ)
 
 theorem PT_self (hk : k ⬝ᵥ k ≠ 0) : PT k k = 0 := by
-  simp [PT, div_self hk]
+  rw [PT, div_self hk, one_smul, sub_self]
 
 theorem dot_PT (hk : k ⬝ᵥ k ≠ 0) : k ⬝ᵥ PT k S = 0 := by
   simp only [PT, dotProduct_sub, dotProduct_smul, smul_eq_mul]
@@ -136,21 +136,21 @@ theorem maxwell (w : SpinWave c) (I₂ : ℝ) (hc : c ≠ 0) (hI : I₂ ≠ 0)
     have h := congrArg epsContract w.flux_eq
     rw [epsContract_smul, epsContract_smul, PT_of_transverse w.k w.S hT,
       epsContract_outer] at h
-    rw [div_eq_inv_mul, mul_smul, ← h, smul_smul, inv_mul_cancel₀ hω, one_smul]
+    rw [div_eq_inv_mul, MulAction.mul_smul, ← h, smul_smul, inv_mul_cancel₀ hω, one_smul]
   have hm := mode w
   rw [PT_of_transverse w.k w.S hT] at hm
   have key : (c ^ 2 * (w.k ⬝ᵥ w.k) / w.ω) • w.S = w.ω • w.S := by
-    rw [div_eq_inv_mul, mul_smul, ← hm, smul_smul, sq, ← mul_assoc,
+    rw [div_eq_inv_mul, MulAction.mul_smul, ← hm, smul_smul, sq, ← mul_assoc,
       inv_mul_cancel₀ hω, one_mul]
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp [B, dotProduct_smul, hT]
   · simp [E, hW, dotProduct_neg, dotProduct_smul, dot_cross_self]
   · have h1 : w.k ×₃ E I₂ w = I₂⁻¹ • ((c ^ 2 * (w.k ⬝ᵥ w.k) / w.ω) • w.S) := by
-      simp only [E, hW, map_neg, map_smul, cross_cross_self, hT, zero_smul, zero_sub,
+      simp only [E, hW, _root_.map_neg, _root_.map_smul, cross_cross_self, hT, zero_smul, zero_sub,
         smul_neg, neg_neg, smul_smul]
       congr 1; ring
     rw [h1, key, B, smul_comm]
-  · simp only [B, E, hW, map_smul, smul_neg, neg_smul, neg_neg, smul_smul]
+  · simp only [B, E, hW, _root_.map_smul, smul_neg, neg_smul, neg_neg, smul_smul]
     congr 1
     field_simp
 

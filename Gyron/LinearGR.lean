@@ -52,10 +52,16 @@ theorem boost_invariant_iff (c cg : ℝ) (hc : 0 < c) (hcg : 0 < cg) :
     -- test boost: v = 3c/5, γ = 5/4, wave (ω, k) = (1, 0)
     have h1 := h (3 * c / 5) (5 / 4) 1 0 (by field_simp; ring)
     simp only [waveSymbol, boostω, boostk] at h1
-    have h2 : cg ^ 2 = c ^ 2 := by
-      field_simp at h1
-      nlinarith [h1]
-    nlinarith [h2, hc, hcg, sq_nonneg (cg - c)]
+    field_simp at h1
+    have h3 : (3600 * c ^ 2 * cg ^ 2) * (c ^ 2 - cg ^ 2) = 0 := by linear_combination h1
+    have h5 : c ^ 2 - cg ^ 2 = 0 := by
+      rcases mul_eq_zero.mp h3 with h | h
+      · exfalso
+        have : (0 : ℝ) < 3600 * c ^ 2 * cg ^ 2 := by positivity
+        linarith
+      · exact h
+    have h4 : (cg - c) * (cg + c) = 0 := by linear_combination -h5
+    rcases mul_eq_zero.mp h4 with h | h <;> linarith
   · intro heq v γ ω k hγ
     rw [heq]
     simp only [waveSymbol, boostω, boostk]
@@ -96,8 +102,7 @@ theorem gordon_linearizes_to_GR (u : V4) (μ ν : Fin 4) :
   have h4 := h1.mul ((hasDerivAt_const (0 : ℝ) (η μ ν)).add
     (((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub h3).mul_const (u μ * u ν)))
   convert h4 using 1
-  · funext Φ; simp only [gordon, n]
-  · simp only [hGR]; norm_num; ring
+  norm_num [hGR] <;> ring
 
 /-- The gravitomagnetic part. For a source moving slowly with velocity `w`
 (`u = (-1, w)` to first order), the `0i` component is `4 wᵢ` per unit `Φ`:
